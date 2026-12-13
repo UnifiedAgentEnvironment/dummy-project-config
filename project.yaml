@@ -1,6 +1,6 @@
 kind: project
 apiVersion: uac@v1
-id: project-example
+id: dummy-project-config
 name: Project Example
 version: 1.0.0
 
@@ -30,7 +30,7 @@ specification:
 
 marketplaces:
   - type: github
-    source: UnifiedAgentConfiguration/marketplace-dummy
+    source: UnifiedAgentConfiguration/dummy-marketplace
     artefacts:
       - agents: false
       - plugins: false
@@ -49,10 +49,10 @@ plugins:
 project:
   repository:
     type: github
-    source: UnifiedAgentConfiguration/project-dummy
+    source: UnifiedAgentConfiguration/dummy-project-repo
 
   profiles:
-    - id: base@marketplace-dummy
+    - id: base@dummy-marketplace
 
   skills:
     - type: github
@@ -68,7 +68,7 @@ project:
   paths:                                                   # optional segment for mono-repos
     - path: frontend
       profiles:
-        - id: react@marketplace-dummy
+        - id: react@dummy-marketplace
       skills:
         - type: github
           source: wshobson/agents
@@ -78,7 +78,7 @@ project:
           name: modern-javascript-patterns
     - path: playwright
       profiles:
-        - id: playwright@marketplace-dummy
+        - id: playwright@dummy-marketplace
       skills:
         - type: github
           source: openai/skills

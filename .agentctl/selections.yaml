@@ -1,11 +1,11 @@
 apiVersion: agentctl.uac/v1.0.0
 selections:
-- marketplace: UnifiedAgentConfiguration/marketplace-dummy
+- marketplace: UnifiedAgentConfiguration/dummy-marketplace
   profile: react
   scope: frontend
   hooks:
   - ai:react-session-start
-- marketplace: UnifiedAgentConfiguration/marketplace-dummy
+- marketplace: UnifiedAgentConfiguration/dummy-marketplace
   profile: playwright
   scope: playwright
   hooks:
