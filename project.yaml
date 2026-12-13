@@ -1,5 +1,5 @@
 kind: project
-apiVersion: uac@v1
+apiVersion: uae@v1
 id: dummy-project-config
 name: Project Example
 version: 1.0.0
@@ -30,12 +30,12 @@ specification:
 
 marketplaces:
   - type: github
-    source: UnifiedAgentConfiguration/dummy-marketplace
+    source: UnifiedAgentEnvironment/dummy-marketplace
     artefacts:
       - agents: false
       - plugins: false
       - mcp: false
-    agentctl: true
+    agentenv: true
   - type: github
     source: DietrichGebert/ponytail
     ref: v5.3.3
@@ -49,7 +49,7 @@ plugins:
 project:
   repository:
     type: github
-    source: UnifiedAgentConfiguration/dummy-project-repo
+    source: UnifiedAgentEnvironment/dummy-project-repo
 
   profiles:
     - id: base@dummy-marketplace
