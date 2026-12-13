@@ -1,0 +1,3 @@
+- [x] Add five-player scorecard shell and turn progression.
+- [x] Add gutter-game Playwright coverage.
+- [x] Document the behavior in the bowling-scorecard spec.

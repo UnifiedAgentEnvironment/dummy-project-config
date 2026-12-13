@@ -1,0 +1,3 @@
+- [x] Add ordinary open-frame score calculation.
+- [x] Add five-player one-pin-per-roll Playwright coverage.
+- [x] Document the behavior in the bowling-scorecard spec.

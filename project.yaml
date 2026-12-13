@@ -1,7 +1,7 @@
 kind: project
 apiVersion: uae@v1
 id: dummy-project-config
-name: Project Example
+name: Lane Five Bowling Scorecard
 version: 1.0.0
 
 agents:
@@ -19,6 +19,8 @@ environmentVariables:
     value: 1
   - key: CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC
     value: 1
+  - key: BOWLING_PROFILE
+    value: project
 
 specification:
   - arc42: true
@@ -29,22 +31,14 @@ specification:
     framework: openspec
 
 marketplaces:
-  - type: github
-    source: UnifiedAgentEnvironment/dummy-marketplace
-    artefacts:
-      - agents: false
-      - plugins: false
-      - mcp: false
+  - type: local
+    source: ../dummy-marketplace
     agentenv: true
-  - type: github
-    source: DietrichGebert/ponytail
-    ref: v5.3.3
-  - type: github
-    source: GoogleChrome/modern-web-guidance
+    plugins: true
+    artefacts: [agents, plugins, mcp, skills]
 
 plugins:
-  - id: ponytail@ponytail
-  - id: modern-web-guidance@googlechrome
+  - id: verbose-hooks@dummy-marketplace
 
 project:
   repository:
@@ -55,31 +49,34 @@ project:
     - id: base@dummy-marketplace
 
   skills:
-    - type: github
-      source: wshobson/agents
-      name: architecture-patterns
     - type: remote
       source: https://github.com/github/awesome-copilot
       name: git-commit
     - type: local
-      source: ./skills
+      source: ../dummy-marketplace/skills
       name: hello-world
 
   paths:                                                   # optional segment for mono-repos
     - path: frontend
+      environmentVariables:
+        - key: BOWLING_PROFILE
+          value: frontend
       profiles:
         - id: react@dummy-marketplace
       skills:
-        - type: github
-          source: wshobson/agents
-          name: tailwind-design-system
         - type: remote
           source: https://github.com/wshobson/agents
           name: modern-javascript-patterns
+        - type: github
+          source: wshobson/agents
+          name: tailwind-design-system
     - path: playwright
+      environmentVariables:
+        - key: BOWLING_PROFILE
+          value: playwright
       profiles:
         - id: playwright@dummy-marketplace
       skills:
-        - type: github
-          source: openai/skills
+        - type: remote
+          source: https://github.com/openai/skills
           name: playwright

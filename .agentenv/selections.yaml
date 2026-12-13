@@ -1,12 +1,14 @@
 apiVersion: agentenv.uae/v1.0.0
 selections:
-- marketplace: UnifiedAgentEnvironment/dummy-marketplace
+- marketplace: ../dummy-marketplace
   profile: react
   scope: frontend
   hooks:
   - ai:react-session-start
-- marketplace: UnifiedAgentEnvironment/dummy-marketplace
+  - ai:react-stop
+- marketplace: ../dummy-marketplace
   profile: playwright
   scope: playwright
   hooks:
   - ai:playwright-session-start
+  - ai:playwright-post-tool

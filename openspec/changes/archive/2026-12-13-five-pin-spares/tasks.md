@@ -1,0 +1,4 @@
+- [x] Detect a spare across two rolls.
+- [x] Apply spare bonuses in the score stream and tenth frame.
+- [x] Add five-player five-pin Playwright coverage.
+- [x] Document the behavior in the bowling-scorecard spec.

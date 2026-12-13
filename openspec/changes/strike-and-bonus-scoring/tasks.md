@@ -1,0 +1,4 @@
+- [ ] Add strike bonus requirements and tenth-frame strike scenarios to the OpenSpec spec delta.
+- [ ] Keep scores pending until the required bonus rolls are recorded.
+- [ ] Support the two tenth-frame bonus rolls after a strike.
+- [ ] Add browser acceptance coverage for one strike and a perfect game.
