@@ -1,4 +1,4 @@
-apiVersion: agentenv.uae/v1.0.0
+apiVersion: uae@v1
 selections:
 - marketplace: ../dummy-marketplace
   profile: react
