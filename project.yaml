@@ -3,11 +3,9 @@ apiVersion: uae@v1
 id: dummy-project-config
 name: Lane Five Bowling Scorecard
 version: 1.0.0
-
 agents:
   - id: codex
   - id: claude-code
-
 environmentVariables:
   - key: DISABLE_TELEMETRY
     value: 1
@@ -21,7 +19,6 @@ environmentVariables:
     value: 1
   - key: BOWLING_PROFILE
     value: project
-
 specification:
   - arc42: true
     path: docs/arc42
@@ -29,25 +26,20 @@ specification:
     path: docs/adr
   - spec-driven: true
     framework: openspec
-
 marketplaces:
   - type: local
     source: ../dummy-marketplace
     agentenv: true
     plugins: true
-    artefacts: [agents, plugins, mcp, skills]
-
+    artefacts: [agents, plugins, skills]
 plugins:
   - id: verbose-hooks@dummy-marketplace
-
 project:
   repository:
     type: github
     source: UnifiedAgentEnvironment/dummy-project-repo
-
   profiles:
     - id: base@dummy-marketplace
-
   skills:
     - type: remote
       source: https://github.com/github/awesome-copilot
@@ -55,8 +47,7 @@ project:
     - type: local
       source: ../dummy-marketplace/skills
       name: hello-world
-
-  paths:                                                   # optional segment for mono-repos
+  paths:
     - path: frontend
       environmentVariables:
         - key: BOWLING_PROFILE
