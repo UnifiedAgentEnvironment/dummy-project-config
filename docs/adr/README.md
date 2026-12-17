@@ -11,5 +11,5 @@
 
 - **Status:** Accepted
 - **Context:** The example demonstrates a configuration repository applying shared settings to a code repository.
-- **Decision:** Store `project.yaml`, OpenSpec, ADRs, arc42, and project instructions in `dummy-project-config`; store the app and Playwright suite in `dummy-project-repo`.
+- **Decision:** Store `.agentenv/project.yaml`, OpenSpec, ADRs, arc42, and project instructions in `dummy-project-config`; store the app and Playwright suite in `dummy-project-repo`.
 - **Consequences:** Local demo paths are relative to the config repo. A published version can switch these declarations to GitHub sources.

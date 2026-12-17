@@ -1,4 +1,4 @@
-apiVersion: uae@v1
+apiVersion: uae@v2
 selections:
 - marketplace: ../dummy-marketplace
   profile: react

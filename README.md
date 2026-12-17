@@ -10,12 +10,14 @@ From this repository root, configure the local checkout with:
 agentenv config . --target ../dummy-project-repo
 ```
 
-The manifest selects the local Marketplace and the matching GitHub code repository. The optional `react` and `playwright` profiles are selected in `.agentenv/selections.yaml`. The config UI can be used to adjust the active hooks and apply the configuration. To apply without opening the UI, run:
+The V2 manifest at `.agentenv/project.yaml` selects the local Marketplace and the matching GitHub code repository. The optional `react` and `playwright` profiles are selected in `.agentenv/selections.yaml`. The config UI can be used to adjust the active hooks and apply the configuration. To apply without opening the UI, run:
 
 ```sh
 agentenv apply . --target ../dummy-project-repo
 ```
 
+AgentEnv stores the Codex and Claude Code homes under `.agents/` in this configuration checkout and adds `/.agents/` to its local Git exclude file. Include this hidden directory when archiving the project with its runtime data.
+
 Once applied, open `../dummy-project-repo/frontend/` in a browser. The browser test suite and its commands are in that checkout's `playwright/` directory.
 
-For distribution after the Marketplace repository is published, change its `type: local` source in `project.yaml` to its GitHub source and retain the same artefact and plugin selections.
+For distribution after the Marketplace repository is published, change its `type: local` source in `.agentenv/project.yaml` to its GitHub source and retain the same artefact and plugin selections.
