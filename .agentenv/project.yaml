@@ -3,6 +3,8 @@ apiVersion: uae@v2
 id: dummy-project-config
 name: Lane Five Bowling Scorecard
 version: 1.0.0
+projectLayout: dual
+specificationLocation: config
 agents:
   - id: codex
   - id: claude-code
