@@ -1,6 +1,14 @@
 apiVersion: uae@v2
 selections:
 - marketplace: ../dummy-marketplace
+  profile: contributor
+  scope: .
+  hooks: []
+  commandRules:
+  - command: git commit *
+    decision: allow
+    agents: [claude-code]
+- marketplace: ../dummy-marketplace
   profile: react
   scope: frontend
   hooks:

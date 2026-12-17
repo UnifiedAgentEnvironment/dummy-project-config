@@ -41,6 +41,10 @@ project:
     source: UnifiedAgentEnvironment/dummy-project-repo
   profiles:
     - id: base@dummy-marketplace
+    - id: contributor@dummy-marketplace
+  commandRules:
+    - command: npm run test *
+      decision: allow
   skills:
     - type: remote
       source: https://github.com/github/awesome-copilot

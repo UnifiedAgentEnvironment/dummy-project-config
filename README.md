@@ -16,6 +16,8 @@ The V2 manifest at `.agentenv/project.yaml` selects the local Marketplace and th
 agentenv apply . --target ../dummy-project-repo
 ```
 
+The command-rules example allows `npm run test` in the project and selects the optional `contributor` profile globally. Its Claude Code `git commit` rule is approved in `selections.yaml`; its `git merge` rule asks for approval at execution time. The forced `base` profile also allows `git add` and denies `git push`. Rules from the path-only `playwright` selection are skipped. These example fields require the planned `add-command-rules` AgentEnv change before apply can use them.
+
 The project stores its instruction templates and settings sources under `.agentenv/agents/`. The `codex/` directory provides the bowling scorecard instructions in `AGENTS.md` and native settings in `config.toml`. The `claude-code/` directory provides a `CLAUDE.md` that imports the generated root `AGENTS.md`, plus a `settings.json`. Every apply merges these settings into the respective home after Marketplace defaults.
 
 AgentEnv stores the Codex and Claude Code homes under `.agents/` in this configuration checkout and adds `/.agents/` to its local Git exclude file. Include this hidden directory when archiving the project with its runtime data.
