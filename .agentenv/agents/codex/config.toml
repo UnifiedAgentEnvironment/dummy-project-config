@@ -1,0 +1,12 @@
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+
+[features]
+daemon_auto_start = false
+
+[projects."<PROJECT CONFIG DIR>"]
+trust_level = "trusted"
+
+[projects."<PROJECT REPOSITORY DIR>"]
+trust_level = "trusted"

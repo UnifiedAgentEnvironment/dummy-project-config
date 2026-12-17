@@ -16,6 +16,8 @@ The V2 manifest at `.agentenv/project.yaml` selects the local Marketplace and th
 agentenv apply . --target ../dummy-project-repo
 ```
 
+Project-level agent files live under `.agentenv/agents/`. The `codex/` directory provides the bowling scorecard instructions in `AGENTS.md` and native settings in `config.toml`. The `claude-code/` directory provides a `CLAUDE.md` that imports the generated root `AGENTS.md`, plus a `settings.json`. Every apply merges these settings into the respective home after Marketplace defaults.
+
 AgentEnv stores the Codex and Claude Code homes under `.agents/` in this configuration checkout and adds `/.agents/` to its local Git exclude file. Include this hidden directory when archiving the project with its runtime data.
 
 Once applied, open `../dummy-project-repo/frontend/` in a browser. The browser test suite and its commands are in that checkout's `playwright/` directory.
