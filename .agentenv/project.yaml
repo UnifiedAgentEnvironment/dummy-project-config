@@ -1,4 +1,3 @@
-kind: project
 apiVersion: uae@v2
 id: dummy-project-config
 name: Lane Five Bowling Scorecard
