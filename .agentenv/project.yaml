@@ -43,7 +43,9 @@ project:
     - id: base@dummy-marketplace
     - id: contributor@dummy-marketplace
   commandRules:
-    - command: npm run test *
+    - command: git *
+      decision: allow
+    - command: npm run *
       decision: allow
   skills:
     - type: remote
