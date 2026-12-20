@@ -24,6 +24,8 @@ AgentEnv stores the Codex and Claude Code homes under `.agents/` in this configu
 
 Run `agentenv doctor` from the linked code checkout to check generated settings and hooks. With shell integration initialized, `agentenv workspace load` displays the registered workspace. Press Enter to apply it and switch into the code checkout.
 
+AgentEnv 2.1 uses the existing `uae@v2` manifest and selection format. Apply refreshes sources and can use a verified local copy when a remote is unavailable. A missing required source stops Apply.
+
 Once applied, open `../dummy-project-repo/frontend/` in a browser. The browser test suite and its commands are in that checkout's `playwright/` directory.
 
 For distribution after the Marketplace repository is published, change its `type: local` source in `.agentenv/project.yaml` to its GitHub source and retain the same artefact and plugin selections.
