@@ -20,7 +20,11 @@ The project declares its own command rules and selects the `contributor` profile
 
 The shared instruction template is `.agentenv/agents/AGENTS.md`. Both Codex and Claude Code use the generated `AGENTS.md` in the checkout. Claude Code must support direct AGENTS.md loading. Native settings remain in `codex/config.toml` and `claude-code/settings.json` and merge after Marketplace defaults. Additional project context lives in `docs/project`.
 
-AgentEnv stores the Codex and Claude Code homes under `.agents/` in this configuration checkout and adds `/.agents/` to its local Git exclude file. Include this hidden directory when archiving the project with its runtime data.
+AgentEnv stores the Codex and Claude Code homes under `.agenthome/` in this configuration checkout and adds `/.agenthome/` to its local Git exclude file. Include this hidden directory when archiving the project with its runtime data.
+
+Apply creates fresh homes in `.agenthome/` and reconciles selected plugins.
+Previous homes under `.agents/` remain untouched. Native skills and
+Marketplace metadata stay at their existing paths.
 
 Run `agentenv doctor` from the linked code checkout to check generated settings and hooks. With shell integration initialized, `agentenv workspace load` displays the registered workspace. Press Enter to apply it and switch into the code checkout.
 
