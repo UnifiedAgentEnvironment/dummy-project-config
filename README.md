@@ -18,7 +18,7 @@ agentenv apply . --target ../dummy-project-repo
 
 The project declares its own command rules and selects the `contributor` profile globally. The saved choices include the Claude Code `git commit` rule and the `git merge` confirmation. The trusted `base` profile supplies saved hook and rule defaults. The `playwright` rule is registered at project root and applies project-wide. AI hooks follow the selected path. Review and save choices in Config when changing the Marketplace.
 
-The project stores its instruction templates and settings sources under `.agentenv/agents/`. The `codex/` directory provides the bowling scorecard instructions in `AGENTS.md` and native settings in `config.toml`. The `claude-code/` directory provides a `CLAUDE.md` that imports the generated root `AGENTS.md`, plus a `settings.json`. Every apply merges these settings into the respective home after Marketplace defaults.
+The shared instruction template is `.agentenv/agents/AGENTS.md`. Both Codex and Claude Code use the generated `AGENTS.md` in the checkout. Claude Code must support direct AGENTS.md loading. Native settings remain in `codex/config.toml` and `claude-code/settings.json` and merge after Marketplace defaults. Additional project context lives in `docs/project`.
 
 AgentEnv stores the Codex and Claude Code homes under `.agents/` in this configuration checkout and adds `/.agents/` to its local Git exclude file. Include this hidden directory when archiving the project with its runtime data.
 
