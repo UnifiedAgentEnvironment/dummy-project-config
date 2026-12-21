@@ -10,13 +10,13 @@ From this repository root, configure the local checkout with:
 agentenv config . --target ../dummy-project-repo
 ```
 
-The V2 manifest at `.agentenv/project.yaml` selects the local Marketplace and the matching GitHub code repository. The optional `react` and `playwright` profiles are selected in `.agentenv/selections.yaml`. The config UI can be used to adjust the active hooks and apply the configuration. To apply without opening the UI, run:
+The V2 manifest at `.agentenv/project.yaml` selects the local Marketplace and the matching GitHub code repository. AgentEnv and trust are explicitly enabled for the demo Marketplace. The `react` and `playwright` profiles are selected at their paths. Saved hook and rule choices live in `.agentenv/selections.yaml`; the Config UI can adjust them. To apply without opening the UI, run:
 
 ```sh
 agentenv apply . --target ../dummy-project-repo
 ```
 
-The command-rules example allows `npm run test` in the project and selects the optional `contributor` profile globally. Its Claude Code `git commit` rule is approved in `selections.yaml`. Its `git merge` rule asks for approval at execution time. The forced `base` profile also allows `git add` and denies `git push`. AgentEnv reports the rules from the path-only `playwright` selection as skipped.
+The project declares its own command rules and selects the `contributor` profile globally. The saved choices include the Claude Code `git commit` rule and the `git merge` confirmation. The trusted `base` profile supplies saved hook and rule defaults. The `playwright` rule is registered at project root and applies project-wide. AI hooks follow the selected path. Review and save choices in Config when changing the Marketplace.
 
 The project stores its instruction templates and settings sources under `.agentenv/agents/`. The `codex/` directory provides the bowling scorecard instructions in `AGENTS.md` and native settings in `config.toml`. The `claude-code/` directory provides a `CLAUDE.md` that imports the generated root `AGENTS.md`, plus a `settings.json`. Every apply merges these settings into the respective home after Marketplace defaults.
 

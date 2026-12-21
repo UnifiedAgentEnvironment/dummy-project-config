@@ -1,22 +1,62 @@
+---
 apiVersion: uae@v2
 selections:
-- marketplace: ../dummy-marketplace
+- marketplace: "../dummy-marketplace"
+  profile: base
+  scope: "."
+  automaticProfile: true
+  hooks: []
+  autoHooks:
+  - ai:base-session-start
+  - ai:base-session-end
+  - ai:base-user-prompt-submit
+  - ai:base-pre-tool-use
+  - ai:base-permission-request
+  - ai:base-post-tool-use
+  - ai:base-pre-compact
+  - ai:base-post-compact
+  - ai:base-subagent-start
+  - ai:base-subagent-stop
+  - ai:base-stop
+  - ai:base-interrupt
+  - git:base-pre-commit
+  - git:base-prepare-commit-msg
+  - git:base-commit-msg
+  - git:base-post-commit
+  - git:base-pre-push
+  - git:base-post-checkout
+  - git:base-post-merge
+  - git:base-pre-merge-commit
+  autoCommandRules:
+  - command: git add *
+    decision: allow
+  - command: git push *
+    decision: deny
+    justification: Pushes go through the review workflow.
+- marketplace: "../dummy-marketplace"
   profile: contributor
-  scope: .
+  scope: "."
   hooks: []
   commandRules:
   - command: git commit *
     decision: allow
-    agents: [claude-code]
-- marketplace: ../dummy-marketplace
+    agents:
+    - claude-code
+  autoCommandRules:
+  - command: git merge *
+    decision: ask
+- marketplace: "../dummy-marketplace"
   profile: react
   scope: frontend
   hooks:
   - ai:react-session-start
   - ai:react-stop
-- marketplace: ../dummy-marketplace
+- marketplace: "../dummy-marketplace"
   profile: playwright
   scope: playwright
   hooks:
   - ai:playwright-session-start
   - ai:playwright-post-tool
+  autoCommandRules:
+  - command: npx playwright test *
+    decision: allow
