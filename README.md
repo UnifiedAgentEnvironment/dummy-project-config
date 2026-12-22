@@ -16,7 +16,7 @@ The V2 manifest at `.agentenv/project.yaml` selects the local Marketplace and th
 agentenv apply . --target ../dummy-project-repo
 ```
 
-The project declares its own command rules and selects the `contributor` profile globally. The saved choices include the Claude Code `git commit` rule and the `git merge` confirmation. The trusted `base` profile supplies saved hook and rule defaults. The `playwright` rule is registered at project root and applies project-wide. AI hooks follow the selected path. Review and save choices in Config when changing the Marketplace.
+The project declares its own command rules and selects the `contributor` profile globally. The saved choices include the Claude Code `git commit` rule and the `git merge` confirmation. The trusted `base` profile supplies saved hook and rule defaults. The `playwright` rule is registered at project root and applies project-wide. Marketplace hooks are selected globally at `/` and apply project-wide. The path-selected profiles provide instructions and any selected command rules. Review and save choices in Config when changing the Marketplace.
 
 The shared instruction template is `.agentenv/agents/AGENTS.md`. Both Codex and Claude Code use the generated `AGENTS.md` in the checkout. Claude Code must support direct AGENTS.md loading. Native settings remain in `codex/config.toml` and `claude-code/settings.json` and merge after Marketplace defaults. Additional project context lives in `docs/project`.
 

@@ -37,7 +37,7 @@ Serve the repository as static files. Playwright starts Python's standard HTTP s
 
 ## 8. Cross-cutting concepts
 
-The application has no account, persistence, or network API. Test state starts from a fresh page load. AgentEnv hooks print the active event and `BOWLING_PROFILE` to make profile scope visible during setup and use.
+The application has no account, persistence, or network API. Test state starts from a fresh page load. Globally selected AgentEnv hooks report lifecycle events and the active `BOWLING_PROFILE` during setup and use.
 
 ## 9. Architecture decisions
 

@@ -48,15 +48,9 @@ selections:
 - marketplace: "../dummy-marketplace"
   profile: react
   scope: frontend
-  hooks:
-  - ai:react-session-start
-  - ai:react-stop
 - marketplace: "../dummy-marketplace"
   profile: playwright
   scope: playwright
-  hooks:
-  - ai:playwright-session-start
-  - ai:playwright-post-tool
   autoCommandRules:
   - command: npx playwright test *
     decision: allow
