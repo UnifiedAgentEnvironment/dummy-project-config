@@ -5,8 +5,8 @@ approvals_reviewer = "auto_review"
 [features]
 daemon_auto_start = false
 
-[projects."<PROJECT CONFIG DIR>"]
+[projects."<AGENTENV_CONFIG_PATH>"]
 trust_level = "trusted"
 
-[projects."<PROJECT REPOSITORY DIR>"]
+[projects."<AGENTENV_CODE_PATH>"]
 trust_level = "trusted"

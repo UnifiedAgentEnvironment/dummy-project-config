@@ -33,3 +33,17 @@ AgentEnv 2.1 uses the existing `uae@v2` manifest and selection format. Apply ref
 Once applied, open `../dummy-project-repo/frontend/` in a browser. The browser test suite and its commands are in that checkout's `playwright/` directory.
 
 For distribution after the Marketplace repository is published, change its `type: local` source in `.agentenv/project.yaml` to its GitHub source and retain the same artefact and plugin selections.
+
+## Repository path placeholders
+
+`<AGENTENV_CONFIG_PATH>` resolves to the canonical absolute path of this
+configuration repository. `<AGENTENV_CODE_PATH>` resolves to the canonical
+absolute path of the code checkout. In Single Repository both names resolve to
+the same directory.
+
+The shared `AGENTS.md` template uses both placeholders. The Codex
+`config.toml` uses them as `projects` keys, and Claude Code's `settings.json`
+uses the configuration path in `additionalDirectories`. Apply expands the
+placeholders in managed Markdown, JSON and TOML outputs, including keys and
+values, with format-appropriate escaping. The templates remain unchanged.
+See the [framework contract](https://github.com/UnifiedAgentEnvironment/framework/blob/main/docs/PROJECT-CONFIGURATION.md#repository-path-placeholders).
