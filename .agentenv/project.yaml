@@ -54,6 +54,7 @@ project:
     - type: remote
       source: https://github.com/github/awesome-copilot
       name: git-commit
+      sparse: skills/git-commit
     - type: local
       source: ../dummy-marketplace/skills
       name: hello-world
