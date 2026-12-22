@@ -1,5 +1,10 @@
 # Bowling scorecard
 
+## Purpose
+
+Define the scorecard's expected turn progression and scoring for open frames
+and spares in the Lane Five bowling example.
+
 ## Requirements
 
 ### Requirement: Record a gutter game
