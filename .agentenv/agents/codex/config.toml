@@ -2,6 +2,13 @@ sandbox_mode = "workspace-write"
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
 
+[sandbox_workspace_write]
+writable_roots = [
+  "<AGENTENV_CONFIG_PATH>",
+  "<AGENTENV_CODE_PATH>",
+  "<AGENTENV_CONFIG_PATH>/openspec",
+]
+
 [features]
 daemon_auto_start = false
 

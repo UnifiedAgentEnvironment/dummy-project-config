@@ -1,7 +1,11 @@
 {
   "permissions": {
     "defaultMode": "default",
-    "additionalDirectories": ["<AGENTENV_CONFIG_PATH>"]
+    "additionalDirectories": [
+      "<AGENTENV_CONFIG_PATH>",
+      "<AGENTENV_CODE_PATH>",
+      "<AGENTENV_CONFIG_PATH>/openspec"
+    ]
   },
   "sandbox": {
     "enabled": true,
