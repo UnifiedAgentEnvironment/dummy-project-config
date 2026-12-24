@@ -18,7 +18,7 @@ agentenv apply . --target ../dummy-project-repo
 
 The project declares its own command rules and selects the `contributor` profile globally. The saved choices include the Claude Code `git commit` rule and the `git merge` confirmation. The trusted `base` profile supplies saved hook and rule defaults. The `playwright` rule is registered at project root and applies project-wide. Marketplace hooks are selected globally at `/` and apply project-wide. The path-selected profiles provide instructions and any selected command rules. Review and save choices in Config when changing the Marketplace.
 
-Edit shared instructions under **Path Configuration → / (global) → Instructions**, and path-specific instructions under the corresponding path. The shared template is `.agentenv/agents/AGENTS.md` and scoped templates are under `.agentenv/agents/paths/<project-path>/AGENTS.md`. Both Codex and Claude Code use the generated `AGENTS.md` in the checkout. Claude Code must support direct AGENTS.md loading. Native templates live in `.agentenv/agents/codex/config.toml` and `.agentenv/agents/claude-code/settings.json` and merge after Marketplace defaults. Additional project context lives in `docs/project`.
+Edit shared instructions under **Path Configuration → / (global) → Instructions**, and path-specific instructions under the corresponding path. The shared template is `.agentenv/agents/AGENTS.md` and scoped templates are under `.agentenv/agents/paths/<project-path>/AGENTS.md`. Both Codex and Claude Code use the generated `AGENTS.md` in the checkout. Claude Code must support direct AGENTS.md loading. Configure MCP servers globally under **Path Configuration → / (global) → MCP Servers**. Additional project context lives in `docs/project`.
 
 AgentEnv stores native runtime data under `.agentenv/.homedirs/` and ownership records under `.agentenv/.states/` in this configuration checkout. Apply excludes both directories locally from Git and writes native settings to the code checkout's `.codex/` and `.claude/` directories.
 
@@ -28,7 +28,7 @@ Native skills and Marketplace metadata stay at their existing paths.
 ## Upgrading an existing workspace
 
 AgentEnv checks registered workspaces after an upgrade and asks before moving
-legacy storage, migrating managed native settings into the code checkout, and
+legacy storage, backing up managed native settings, and
 reapplying the project configuration. Declining leaves the workspace unchanged.
 The migration preserves credentials and session data and retains backups of
 legacy settings. Conflicting destinations require review.
@@ -59,21 +59,27 @@ configuration repository. `<AGENTENV_CODE_PATH>` resolves to the canonical
 absolute path of the code checkout. In Single Repository both names resolve to
 the same directory.
 
-The shared `AGENTS.md` template uses both placeholders. The Codex
-`config.toml` uses them as `projects` keys and `sandbox_workspace_write.writable_roots`.
-Claude Code's `settings.json` uses them in `permissions.additionalDirectories`.
-Both include the resolved OpenSpec directory under the configuration checkout.
-Apply expands the
-placeholders in managed Markdown, JSON and TOML outputs, including keys and
-values, with format-appropriate escaping. The templates remain unchanged.
-See the [framework contract](https://github.com/UnifiedAgentEnvironment/framework/blob/main/docs/PROJECT-CONFIGURATION.md#repository-path-placeholders).
+The shared `AGENTS.md` template uses both placeholders. AgentEnv expands
+placeholders in managed Markdown, JSON and TOML outputs. The isolated agent
+homes receive the resolved repository paths automatically. See the
+[framework contract](https://github.com/UnifiedAgentEnvironment/framework/blob/main/docs/PROJECT-CONFIGURATION.md#repository-path-placeholders).
 
-## Project and user settings
+## MCP and agent settings
 
-Keep shared project settings in `.agentenv/agents/codex/config.toml` and
-`.agentenv/agents/claude-code/settings.json`. AgentEnv applies them to the
-native project settings in the code checkout's `.codex/` and `.claude/` directories. Personal settings in
-`~/.codex` and `~/.claude` are left untouched. Start the agents with
-`agentenv start codex` or `agentenv start claude` from the linked checkout
-after applying changes. Native or managed permission policies still take
-precedence where applicable.
+The global MCP list accepts stdio and HTTP servers. It also shows servers
+provided by selected plugins and profiles. Configure profile selections in
+Config and use the Marketplace editor to maintain profile definitions.
+Use Space to toggle servers, including individual plugin servers. The editor
+supports environment and header pairs and an OAuth submenu. Use F5/F6 to
+reorder project definitions. Its Permissions submenu accepts space-separated
+allow and deny tool names, plus Codex's default approval mode.
+No example MCP server is included in this repository. See the
+[MCP configuration contract](https://github.com/UnifiedAgentEnvironment/framework/blob/main/docs/PROJECT-CONFIGURATION.md#mcp-servers)
+for fields and activation rules.
+
+AgentEnv manages sandbox and approval defaults in its isolated agent homes.
+Apply generates `.mcp.json` for Claude Code and MCP entries in
+`.codex/config.toml` for Codex in the code checkout. Start with
+`agentenv start codex` or `agentenv start claude` after applying.
+Personal agent homes remain untouched. Native workspace trust and
+administrator policies still apply.

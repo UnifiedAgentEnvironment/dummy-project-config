@@ -4,9 +4,6 @@ name: Lane Five Bowling Scorecard
 version: 1.0.0
 projectLayout: dual
 specificationLocation: config
-agents:
-  - id: codex
-  - id: claude-code
 environmentVariables:
   - key: DISABLE_TELEMETRY
     value: 1
@@ -58,6 +55,34 @@ project:
     - type: local
       source: ../dummy-marketplace/skills
       name: hello-world
+    - type: remote
+      source: https://github.com/Fission-AI/OpenSpec
+      name: openspec
+      sparse: skills/openspec
+    - type: remote
+      source: https://github.com/Fission-AI/OpenSpec
+      name: openspec-explore
+      sparse: skills/openspec-explore
+    - type: remote
+      source: https://github.com/Fission-AI/OpenSpec
+      name: openspec-propose
+      sparse: skills/openspec-propose
+    - type: remote
+      source: https://github.com/Fission-AI/OpenSpec
+      name: openspec-apply-change
+      sparse: skills/openspec-apply-change
+    - type: remote
+      source: https://github.com/Fission-AI/OpenSpec
+      name: openspec-update-change
+      sparse: skills/openspec-update-change
+    - type: remote
+      source: https://github.com/Fission-AI/OpenSpec
+      name: openspec-sync-specs
+      sparse: skills/openspec-sync-specs
+    - type: remote
+      source: https://github.com/Fission-AI/OpenSpec
+      name: openspec-archive-change
+      sparse: skills/openspec-archive-change
   paths:
     - path: frontend
       environmentVariables:

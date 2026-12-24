@@ -1,9 +1,8 @@
----
 apiVersion: uae@v2
 selections:
-- marketplace: "../dummy-marketplace"
+- marketplace: ../dummy-marketplace
   profile: base
-  scope: "."
+  scope: .
   automaticProfile: true
   hooks: []
   autoHooks:
@@ -33,9 +32,9 @@ selections:
   - command: git push *
     decision: deny
     justification: Pushes go through the review workflow.
-- marketplace: "../dummy-marketplace"
+- marketplace: ../dummy-marketplace
   profile: contributor
-  scope: "."
+  scope: .
   hooks: []
   commandRules:
   - command: git commit *
@@ -45,12 +44,20 @@ selections:
   autoCommandRules:
   - command: git merge *
     decision: ask
-- marketplace: "../dummy-marketplace"
+- marketplace: ../dummy-marketplace
   profile: react
   scope: frontend
-- marketplace: "../dummy-marketplace"
+  hooks: []
+  autoHooks:
+  - ai:react-session-start
+  - ai:react-stop
+- marketplace: ../dummy-marketplace
   profile: playwright
   scope: playwright
+  hooks: []
+  autoHooks:
+  - ai:playwright-session-start
+  - ai:playwright-post-tool
   autoCommandRules:
   - command: npx playwright test *
     decision: allow
